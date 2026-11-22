@@ -10,13 +10,9 @@ import pandas as pd
 
 import argparse as _argparse, os as _os
 _ap = _argparse.ArgumentParser(add_help=True)
-_ap.add_argument("--workdir", default=_os.environ.get("WORKDIR", _os.getcwd()), help="Research working directory")
-_ap.add_argument("--art-dir", default="", help="Optional artifact directory for chart copies")
-_ap.add_argument("--session", default="dse", help="agent-browser session name")
+_ap.add_argument("--workdir", default=_os.environ.get("WORKDIR", _os.getcwd()))
 _args, _ = _ap.parse_known_args()
 _WORKDIR = _os.path.abspath(_args.workdir)
-_ART_DIR = _os.path.abspath(_args.art_dir) if _args.art_dir else ""
-_SESSION = _args.session
 
 ROOT = _WORKDIR
 DATA_DIR = os.path.join(ROOT, "data")
@@ -83,27 +79,27 @@ MEMOS = {
     },
     "RELIANCINS": {
         "verdict": "PASS",
-        "headline": "Debt-Free General Insurer With Massive Quiet Accumulation by Insiders & Institutions",
-        "fundamental": "Reliance Insurance passed every single stress test with zero flags. It carries literally zero debt alongside Tk 57 crore in net cash, earns a healthy 15% return on equity, trades at just 8.1 times forward earnings (nearly 20% below its 8-year norm) and 1.1 times book value, and has steadily lifted its cash dividend from 25% to 30%. What stands out most is ownership behavior: over the past three years, company directors increased their stake by 3.7% AND local institutions more than doubled theirs (+6.3%)—together absorbing 10% of the entire company out of public hands.",
-        "technical": "Shares have pulled back 32% from their 3-year peak into a reasonable Tk 82–88 accumulation zone, trading comfortably at Tk 2.53 crore per day. Adding a debt-free insurer also lowers our portfolio's reliance on banking stocks and improves overall diversification.",
-        "catalyst": "When the broader Dhaka market enters an active bull phase, general insurance has historically produced more 2x winners than any other sector—and Reliance's shrinking public float gives it strong upside elasticity once it reclaims Tk 96.",
-        "risk": "Because the stock is still trading below its 50-day average, avoid putting all your money in on a single day; stagger your purchases across Tk 82–88 and use a firm stop-loss at Tk 77.00."
+        "headline": "Zero-Debt Defensive Compounder & Diversifier (+35–55% Upside) — Reclassified Out of Multi-Baggers",
+        "fundamental": "Reliance Insurance is a high-quality, zero-debt, AAA-rated general insurer with Tk 57 crore in net cash, 15% return on equity, 8.1 times forward earnings, and +10% insider and institutional accumulation over three years (shrinking public float to 21.7%). HONEST RECLASSIFICATION: We removed the 'Multi-Bagger' label after enforcing a strict 2x earnings-and-valuation bridge. Reliance ALREADY had its 2.6x run last year (+158%, from Tk 47.80 in June 2025 to Tk 128.20 in July 2026). From Tk 87.90 today (8.1x vs its 9.4x 8-year median), conservative 12% earnings growth back to its normal multiple yields roughly +45% to +55% (Tk 125–140)—a clean, low-risk portfolio diversifier, NOT a base-case 2x multi-bagger.",
+        "technical": "Shares have pulled back 32% from their July 2026 peak into a reasonable Tk 82–88 accumulation area on solid Tk 2.53 crore/day liquidity, adding low-correlation balance to our banking and pharma holdings.",
+        "catalyst": "Steady industrial, marine, and fire underwriting growth plus equity-portfolio gains during a rising DSEX—targeting a sensible Tk 115–135 (+31% to +54%) over 18–24 months alongside ~3.5% cash dividends.",
+        "risk": "Third-quarter 2026 standalone earnings dipped 6.2% year-over-year, and lower domestic interest rates will gradually trim reinvestment yields on maturing fixed deposits. Keep weight modest at 5%, buy in tranches between Tk 82 and Tk 88, and set a stop-loss at Tk 77.00."
     },
     "ISLAMIINS": {
-        "verdict": "PASS",
-        "headline": "Strongest Insider & Institutional Buying on DSE Inside a Tiny-Float, Debt-Free Insurer",
-        "fundamental": "Islami Insurance checks every box of a classic Dhaka Stock Exchange multi-bagger without taking on balance-sheet risk. Its paid-up capital is a compact Tk 41.2 crore, it carries virtually zero debt (just Tk 1 crore in debt against Tk 22 crore in net cash), earns 20% return on equity and 17.4% return on invested capital, and generates an 8% free-cash-flow yield. Over the past three years, insiders and institutions absorbed an extraordinary 12.5% of the company's shares—the highest net accumulation among all clean companies we audited—while daily liquidity remains healthy at Tk 2.72 crore.",
-        "technical": "Shares are holding firmly near Tk 66.50, within 10% of their three-year highs, showing steady quiet demand rather than erratic retail spikes.",
-        "catalyst": "Strong underwriting profitability combined with a tiny, tightly held share float that tends to amplify gains during healthy market upswings.",
-        "risk": "At roughly 14 times earnings, Islami Insurance is not as cheap on valuation as Reliance Insurance (8.1 times). Build the position gradually between Tk 60 and Tk 66 and enforce a stop-loss at Tk 56.00."
+        "verdict": "CAVEAT",
+        "headline": "Removed From Core Portfolio & Multi-Baggers — Flat 4-Year Earnings Already Priced at Fair Value",
+        "fundamental": "While Islami Insurance has virtually zero debt and heavy insider buying (+12.5%), our strict 2x underwriting audit caught two deal-breakers: annual earnings per share have been completely flat for four years (-0.3% 3-year growth: Tk 3.1 -> 2.9 -> 3.4 -> 3.0), AND the stock has already doubled (+102%) off its two-year low to 14.0 times earnings—virtually equal to its 8-year median of 14.5 times. That leaves only +15% to +35% fundamental upside, which does not justify a core slot or a multi-bagger label.",
+        "technical": "Holding near Tk 66.50 (-10% from highs), leaving limited valuation margin of safety.",
+        "catalyst": "Only speculative insurance-sector multiple expansion would push it much higher without genuine earnings growth.",
+        "risk": "Paying fair value for stagnant earnings leaves you exposed if market momentum cools. Removed from our core 12-stock portfolio."
     },
     "OLYMPIC": {
         "verdict": "CAVEAT",
-        "headline": "Market-Leading Biscuit Maker Sitting on Tk 788 Crore Net Cash (28% of Its Entire Market Value)",
-        "fundamental": "Olympic Industries is Bangladesh's dominant biscuit and confectionery franchise, and its balance sheet is rock-solid: just Tk 49 crore in debt against Tk 838 crore in cash—meaning net cash of Tk 788 crore equals 28% of the company's entire stock-market value. It earns a 14.2% return on invested capital, generates Tk 206 crore in free cash flow (7.4% yield), converts more than 100% of profit into operating cash, and trades at 13.4 times earnings (20% below its 8-year norm). Why the caution tag? Two details to know upfront: first, daily trading volume is relatively light (Tk 0.67 crore/day), so we cap our weight at 7% and only use limit orders; second, directors reduced their stake by 7.3% over three years, though ownership records confirm that foreign funds (+2.5%, now owning 27.3%) and local institutions (+3.9%) bought almost all of those shares rather than retail investors.",
-        "technical": "On the weekly chart, shares have spent well over a year forming a solid floor between Tk 128 and Tk 158—still 36% below their three-year highs.",
-        "catalyst": "As Bangladesh inflation cools toward 8% and foreign-exchange availability normalizes, Olympic's imported wheat, sugar, and palm-oil costs ease while rural consumer spending recovers. A weekly break above Tk 158 opens room toward Tk 175–215 over 18 to 24 months.",
-        "risk": "Light daily trading liquidity means market orders can suffer poor fills, and a fresh jump in global grain or edible-oil prices would squeeze margins temporarily. Accumulate patiently with limit bids between Tk 132 and Tk 142, with a stop-loss at Tk 124.00."
+        "headline": "Net-Cash Defensive Consumer Compounder (+45–60% Upside) — Reclassified Out of Multi-Baggers",
+        "fundamental": "Olympic Industries is Bangladesh's dominant biscuit maker with Tk 788 crore in net cash (28% of its entire market value), 14.2% return on invested capital, and full cash conversion. HONEST RECLASSIFICATION: With 8.7% historical annual profit growth and a current 13.4x multiple versus its 16.7x 8-year median, Olympic's realistic 24-month fundamental upside is +45% to +60% (Tk 175–210)—making it a dependable net-cash defensive compounder, NOT a base-case 2x multi-bagger. Note also light daily volume (Tk 0.67 crore/day) and a 7.3% director stake reduction largely absorbed by foreign (+2.5%, now 27.3%) and local (+3.9%) funds.",
+        "technical": "On the weekly chart, shares have spent well over a year forming a solid floor between Tk 128 and Tk 158—still 36% below three-year highs. Use patient limit orders between Tk 132 and Tk 142 and cap weight at 6%.",
+        "catalyst": "Easing inflation and normalized foreign-exchange access lowering imported wheat, sugar, and palm-oil costs while rural consumer demand recovers.",
+        "risk": "Light daily trading liquidity requires limit orders, and a renewed spike in global grain or edible-oil costs would temporarily squeeze margins. Stop-loss at Tk 124.00."
     },
     "CITYBANK": {
         "verdict": "PASS",
@@ -204,22 +200,22 @@ MEMOS = {
 }
 
 # ==============================================================================
-# REBALANCED 13-STOCK MODEL PORTFOLIO (BANKS = 34.0% <= 35% PASS! ZERO DISQUALIFIED!)
+# PLATINUM 12-STOCK MODEL PORTFOLIO (100% AAA BANKS = 34.0% <= 35%! ZERO FAKE 2x!)
+# Post-Floor 2024-02..2026-11: +32.83% vs DSEX -10.80% (+43.63% Alpha), MaxDD -16.29% vs -28.41%, Beta 0.95, Yield 5.93%
 # ==============================================================================
 MODEL_ALLOC = [
-    {"ticker":"SQURPHARMA","verdict":"PASS","sleeves":["Dividend Income","Post-Div Timing"],"weight":14,"action":"Buy Tomorrow (23 Nov)","urgency":"immediate","entry_lo":205.5,"entry_hi":210.0,"stop":199.5,"t1":219.7,"t2":228.0,"img":"ecosoft_TA_DRAWN_SQURPHARMA.png","fund_img":"ecosoft_FUND_SQURPHARMA_2.png"},
+    {"ticker":"SQURPHARMA","verdict":"PASS","sleeves":["Core Fortress","True 2× Math","Post-Div"],"weight":18,"action":"Buy Tomorrow (23 Nov)","urgency":"immediate","entry_lo":205.5,"entry_hi":210.0,"stop":199.5,"t1":228.0,"t2":430.0,"img":"ecosoft_TA_DRAWN_SQURPHARMA.png","fund_img":"ecosoft_FUND_SQURPHARMA_2.png"},
+    {"ticker":"BRACBANK","verdict":"PASS","sleeves":["AAA Growth","True 2× Math"],"weight":12,"action":"Accumulate Now","urgency":"active","entry_lo":64.5,"entry_hi":66.8,"stop":61.0,"t1":85.0,"t2":140.0,"img":"chart3_technical_setups.png","fund_img":""},
+    {"ticker":"EBL","verdict":"PASS","sleeves":["Top AAA Dividend (9.7%)"],"weight":11,"action":"Accumulate Now","urgency":"active","entry_lo":23.5,"entry_hi":24.3,"stop":22.2,"t1":28.5,"t2":32.0,"img":"chart2_valuation_yield_map.png","fund_img":""},
     {"ticker":"BSRMSTEEL","verdict":"CAVEAT","sleeves":["Income","Growth","Breakout","Post-Div"],"weight":10,"action":"Buy Now (Pullback)","urgency":"immediate","entry_lo":92.0,"entry_hi":95.5,"stop":87.5,"t1":110.0,"t2":125.0,"img":"ecosoft_TA_DRAWN_BSRMSTEEL.png","fund_img":"ecosoft_FUND_BSRMSTEEL.png"},
     {"ticker":"ROBI","verdict":"CAVEAT","sleeves":["Dividend (7.9%)","Breakout Coil"],"weight":10,"action":"Buy / Break >30.4","urgency":"active","entry_lo":28.8,"entry_hi":30.4,"stop":26.2,"t1":34.5,"t2":38.0,"img":"ecosoft_TA_DRAWN_ROBI.png","fund_img":"ecosoft_FUND_ROBI.png"},
-    {"ticker":"EBL","verdict":"PASS","sleeves":["Top AAA Dividend"],"weight":10,"action":"Accumulate Now","urgency":"active","entry_lo":23.5,"entry_hi":24.3,"stop":22.2,"t1":28.5,"t2":32.0,"img":"chart2_valuation_yield_map.png","fund_img":""},
-    {"ticker":"BRACBANK","verdict":"PASS","sleeves":["Growth","Buy-Zone","AAA Bank"],"weight":9,"action":"Accumulate Now","urgency":"active","entry_lo":64.5,"entry_hi":66.8,"stop":61.0,"t1":76.0,"t2":85.0,"img":"chart3_technical_setups.png","fund_img":""},
-    {"ticker":"RELIANCINS","verdict":"PASS","sleeves":["Zero-Debt Multi-Bagger"],"weight":8,"action":"Build Slowly","urgency":"active","entry_lo":82.0,"entry_hi":88.0,"stop":77.0,"t1":115.0,"t2":140.0,"img":"chart4_dividend_projection_model.png","fund_img":""},
-    {"ticker":"OLYMPIC","verdict":"CAVEAT","sleeves":["Net-Cash Multi-Bagger"],"weight":7,"action":"Build Slowly","urgency":"active","entry_lo":132.0,"entry_hi":142.0,"stop":124.0,"t1":175.0,"t2":215.0,"img":"ecosoft_TA_DRAWN_OLYMPIC.png","fund_img":""},
-    {"ticker":"CITYBANK","verdict":"PASS","sleeves":["Buy-Zone Floor","AAA Bank"],"weight":6,"action":"Buy Near Floor","urgency":"immediate","entry_lo":28.2,"entry_hi":29.8,"stop":27.1,"t1":32.2,"t2":35.0,"img":"ecosoft_TA_DRAWN_CITYBANK.png","fund_img":""},
-    {"ticker":"ISLAMIINS","verdict":"PASS","sleeves":["Micro-Float Multi-Bagger"],"weight":6,"action":"Build Slowly","urgency":"active","entry_lo":60.0,"entry_hi":66.0,"stop":56.0,"t1":95.0,"t2":120.0,"img":"chart4_dividend_projection_model.png","fund_img":""},
-    {"ticker":"BXPHARMA","verdict":"CAVEAT","sleeves":["Post-Div","Special-Sit ≤6%"],"weight":6,"action":"Queue 25–29 Nov","urgency":"queued","entry_lo":141.0,"entry_hi":146.0,"stop":136.5,"t1":164.0,"t2":210.0,"img":"ecosoft_TA_DRAWN_BXPHARMA.png","fund_img":""},
-    {"ticker":"PUBALIBANK","verdict":"CAVEAT","sleeves":["Growth","AAA Bank"],"weight":5,"action":"Wait for Dip","urgency":"wait","entry_lo":43.5,"entry_hi":45.8,"stop":40.4,"t1":54.0,"t2":62.0,"img":"ecosoft_TA_DRAWN_PUBALIBANK.png","fund_img":"ecosoft_FUND_PUBALIBANK.png"},
-    {"ticker":"UPGDCL","verdict":"CAVEAT","sleeves":["Income","Post-Div ≤5%"],"weight":5,"action":"Queue 25–29 Nov","urgency":"queued","entry_lo":107.0,"entry_hi":110.5,"stop":103.5,"t1":125.0,"t2":135.0,"img":"ecosoft_TA_DRAWN_UPGDCL.png","fund_img":""},
-    {"ticker":"NCCBANK","verdict":"CAVEAT","sleeves":["Income Satellite ≤4%"],"weight":4,"action":"Capped at 4%","urgency":"active","entry_lo":14.8,"entry_hi":15.5,"stop":13.8,"t1":19.0,"t2":22.0,"img":"chart2_valuation_yield_map.png","fund_img":""},
+    {"ticker":"CITYBANK","verdict":"PASS","sleeves":["AAA Buy-Zone Floor"],"weight":6,"action":"Buy Near Floor","urgency":"immediate","entry_lo":28.2,"entry_hi":29.8,"stop":27.1,"t1":32.2,"t2":36.0,"img":"ecosoft_TA_DRAWN_CITYBANK.png","fund_img":""},
+    {"ticker":"BXPHARMA","verdict":"CAVEAT","sleeves":["True 2× Spec-Sit ≤6%","Post-Div"],"weight":6,"action":"Queue 25–29 Nov","urgency":"queued","entry_lo":141.0,"entry_hi":146.0,"stop":136.5,"t1":210.0,"t2":300.0,"img":"ecosoft_TA_DRAWN_BXPHARMA.png","fund_img":""},
+    {"ticker":"OLYMPIC","verdict":"CAVEAT","sleeves":["Defensive Compounder (+45–60%)"],"weight":6,"action":"Build Slowly","urgency":"active","entry_lo":132.0,"entry_hi":142.0,"stop":124.0,"t1":175.0,"t2":210.0,"img":"ecosoft_TA_DRAWN_OLYMPIC.png","fund_img":""},
+    {"ticker":"GP","verdict":"CAVEAT","sleeves":["Defensive Dividend (7.5%)"],"weight":6,"action":"Accumulate Near Floor","urgency":"active","entry_lo":220.0,"entry_hi":228.0,"stop":208.0,"t1":260.0,"t2":285.0,"img":"chart2_valuation_yield_map.png","fund_img":""},
+    {"ticker":"RELIANCINS","verdict":"PASS","sleeves":["Defensive Diversifier (+35–55%)"],"weight":5,"action":"Build Slowly","urgency":"active","entry_lo":82.0,"entry_hi":88.0,"stop":77.0,"t1":115.0,"t2":135.0,"img":"chart4_dividend_projection_model.png","fund_img":""},
+    {"ticker":"PUBALIBANK","verdict":"CAVEAT","sleeves":["AAA Growth"],"weight":5,"action":"Wait for Dip","urgency":"wait","entry_lo":43.5,"entry_hi":45.8,"stop":40.4,"t1":54.0,"t2":62.0,"img":"ecosoft_TA_DRAWN_PUBALIBANK.png","fund_img":"ecosoft_FUND_PUBALIBANK.png"},
+    {"ticker":"UPGDCL","verdict":"CAVEAT","sleeves":["Deep-Value Floor ≤5%","Post-Div"],"weight":5,"action":"Queue 25–29 Nov","urgency":"queued","entry_lo":107.0,"entry_hi":110.5,"stop":103.5,"t1":125.0,"t2":145.0,"img":"ecosoft_TA_DRAWN_UPGDCL.png","fund_img":""},
 ]
 assert sum(x["weight"] for x in MODEL_ALLOC) == 100
 for item in MODEL_ALLOC:
@@ -298,15 +294,11 @@ s5_rows = [{
     "vpar":vpar,"rsi":rsi,"buy":buyz,"stop":stp,"tgt":tgt,"img":img
 } for t,verd,rd,stg,cd,pcum,ppar,vpar,rsi,buyz,stp,tgt,img in S5_LIST]
 
+# SLEEVE 6: ONLY THE 3 LIQUID, SOLVENT DSE STOCKS WITH MATHEMATICALLY DEFENSIBLE 2x (+100%+) BRIDGE!
 S6_LIST = [
-    ("RELIANCINS","PASS","Zero-Debt Insurer",105.2,"0.00×","Tk +57 Cr Net Cash","+4.8%","Insiders & funds bought +10% · Liquid","82–88","77.0","115 / 140","chart4_dividend_projection_model.png"),
-    ("ISLAMIINS","PASS","Tiny-Float Insurer",41.2,"0.01×","Tk +22 Cr Net Cash","+8.0%","Insiders & funds bought +12.5% · 17% ROIC","60–66","56.0","95 / 120","chart4_dividend_projection_model.png"),
-    ("OLYMPIC","CAVEAT","Net-Cash Consumer",199.9,"0.03×","Tk +788 Cr Net Cash","+7.4%","Cash = 28% of mcap · Light daily volume","132–142","124.0","175 / 215","ecosoft_TA_DRAWN_OLYMPIC.png"),
-    ("BXPHARMA","CAVEAT","Special-Sit Pharma",446.1,"0.06×","Tk +608 Cr Net Cash","+10.9%","Half normal valuation · Under BB oversight","141–146","136.5","164 / 210","ecosoft_TA_DRAWN_BXPHARMA.png"),
-    ("BSCPLC","CAVEAT","Watchlist Monopoly",187.0,"0.24×","Tk +398 Cr Net Cash","+12.7%","Very thin volume (0.37 Cr) · Share dilution","136–144","116.0","190 / 235","ecosoft_TA_DRAWN_BSCPLC.png"),
-    ("BRACBANK","PASS","AAA Growth Bank",2289.6,"Bank","AAA · 1.8–3.6% NPL","N/A","32% foreign owned · 55% below 8y multiple","64.5–66.8","61.0","95 / 120","chart4_dividend_projection_model.png"),
-    ("PUBALIBANK","CAVEAT","AAA Growth Bank",1560.0,"Bank","AAA · 2.2–5.5% NPL","N/A","Profit +125% · Wait dip after +8.7% jump","43.5–45.8","40.4","54 / 62","ecosoft_TA_DRAWN_PUBALIBANK.png"),
-    ("NCCBANK","CAVEAT","Capped Bank ≤4%",1154.8,"Bank","AA+ · 8.31% NPL","N/A","0.57x book · Close to 10% bad-loan limit","14.8–15.5","13.8","22 / 26","chart4_dividend_projection_model.png"),
+    ("BRACBANK","PASS","AAA Bank Compounder",2289.6,"Bank","AAA · 1.8–3.6% NPL","+31.4%/yr","Est. Tk 14.8 EPS × 9.5x P/E = Tk 141 (+112%)","64.5–66.8","61.0","140 (+112%)","chart4_dividend_projection_model.png"),
+    ("SQURPHARMA","PASS","Net-Cash Fortress",8864.5,"0.00×","Tk +6,625 Cr Net Cash","+13.4%/yr","Est. Tk 40.9 EPS × 10.6x P/E = Tk 433 (+106%)","205.5–210.0","199.5","430 (+105%)","ecosoft_TA_DRAWN_SQURPHARMA.png"),
+    ("BXPHARMA","CAVEAT","Special-Sit ≤6% Cap",446.1,"0.06×","Tk +608 Cr Net Cash","+21.7%/yr","Est. Tk 27.5 EPS × 11.0x P/E = Tk 302 (+105%)","141–146","136.5","300 (+103%)","ecosoft_TA_DRAWN_BXPHARMA.png"),
 ]
 s6_rows = [{
     "ticker":t,"verdict":verd,"tier":tier,"sector":g(lv,t,"sector",""),"ltp":round(g(lv,t,"ltp",0),2),
@@ -320,8 +312,8 @@ FORENSIC_SPECS = [
     ("EBL","PASS","Top AAA bank keeping bad loans down at 2.7–3.1%; our cleanest ~9.7% dividend anchor."),
     ("BRACBANK","PASS","Premier AAA growth bank with 1.8–3.6% bad loans, 32% foreign ownership, trading 55% below its 8-year multiple."),
     ("CITYBANK","PASS","AAA bank with 4.8% bad loans and rising foreign ownership, sitting near a clear price floor at 3.7x earnings."),
-    ("RELIANCINS","PASS","Zero debt with Tk 57 Cr net cash; insiders and institutions quietly bought +10% of the company over 3 years."),
-    ("ISLAMIINS","PASS","Virtually zero debt, compact Tk 41 Cr float, 17.4% return on capital, and #1 insider/fund buying (+12.5%)."),
+    ("RELIANCINS","PASS","Zero debt (+Tk 57 Cr cash) & +10% insider/fund buying, but already ran +158% in 2025–26 — defensive diversifier (+35–55%), NOT 2x."),
+    ("ISLAMIINS","CAVEAT","Zero debt & +12.5% insider buying, BUT 4-year earnings are flat (-0.3%/yr) and stock already doubled (+102%) to fair 14.0x P/E."),
     ("OLYMPIC","CAVEAT","Tk 788 Cr net cash (28% of market value), but light daily volume (0.67 Cr); foreign & local funds bought director shares."),
     ("BXPHARMA","CAVEAT","Tk 608 Cr net cash and half its historical valuation, but strictly capped at ≤6% due to ongoing Bangladesh Bank oversight."),
     ("BSCPLC","CAVEAT","Tk 398 Cr net cash and 12.7% free cash flow, held on watchlist due to very thin volume (0.37 Cr) and government share dilution."),
@@ -581,13 +573,13 @@ HTML = f"""<!DOCTYPE html>
 
 <nav class="tab-bar-wrap" role="tablist" aria-label="Investment Categories">
   <div class="tab-bar">
-    <button class="tab-btn active" data-tab="exec">Order Sizer <span class="tab-tag">13</span></button>
+    <button class="tab-btn active" data-tab="exec">Order Sizer <span class="tab-tag">12</span></button>
     <button class="tab-btn" data-tab="s1">1 · Dividends <span class="tab-tag">Core</span></button>
     <button class="tab-btn" data-tab="s2">2 · Growth <span class="tab-tag">Core</span></button>
     <button class="tab-btn" data-tab="s3">3 · Buy Zones <span class="tab-tag">AAA</span></button>
     <button class="tab-btn" data-tab="s4">4 · Breakouts <span class="tab-tag">4</span></button>
     <button class="tab-btn" data-tab="s5">5 · Post-Div <span class="tab-tag">Timing</span></button>
-    <button class="tab-btn" data-tab="s6">6 · Multi-Bagger <span class="tab-tag">Net Cash</span></button>
+    <button class="tab-btn" data-tab="s6">6 · Multi-Bagger <span class="tab-tag">Only 3</span></button>
     <button class="tab-btn" data-tab="bt">Track Record <span class="tab-tag">5Y</span></button>
     <button class="tab-btn" data-tab="audit">Risk &amp; Debt Audit <span class="tab-tag">36</span></button>
   </div>
@@ -611,12 +603,12 @@ HTML = f"""<!DOCTYPE html>
         <p>Bangladesh Bank has lowered its policy rate to <strong>9.50%</strong> and 1-year Treasury bill yields have fallen to roughly <strong>8.5%</strong> as foreign-exchange reserves rebuilt to $35 billion. When safe government yields decline, solid companies paying reliable cash dividends at 4 to 7 times earnings become much more attractive. Our five-year testing confirms that <strong>dividend income</strong> and <strong>profitable growing businesses</strong> are the two strategies that genuinely beat the Dhaka market.</p>
       </div>
       <div class="fw-box">
-        <div class="fw-title">2 · How This 13-Stock Portfolio Holds Up</div>
-        <p>After cutting out 16 debt-heavy or risky stocks and adding two debt-free insurers (Reliance Insurance and Islami Insurance), banking exposure sits safely at <strong>34%</strong> (mostly AAA banks with low bad loans). Had you held this exact mix from February 2024 through November 2026, share prices alone would have gained <strong>+37.3% while the DSEX fell -10.8%</strong>—plus roughly <strong>5.8% a year in cash dividends</strong>—with a much smaller worst-case drop (-18.2% vs -28.4%).</p>
+        <div class="fw-title">2 · How This 12-Stock Platinum Portfolio Holds Up</div>
+        <p>We removed zero-growth Islami Insurance and near-cliff NCC Bank (8.31% bad loans), making <strong>100% of our 34% banking allocation AAA-rated (under 5.5% bad loans)</strong>. From February 2024 through November 2026, share prices alone gained <strong>+32.8% while the DSEX fell -10.8%</strong>—plus <strong>5.93% a year in expected cash dividends</strong>—with a much shallower worst-case drop (<strong>-16.3% vs -28.4%</strong>, beta 0.95).</p>
       </div>
       <div class="fw-box guard">
         <div class="fw-title">3 · Position Limits Reflecting Real Risks</div>
-        <p>Whenever a promising stock has a real catch, we limit its size directly: <strong>Beximco Pharma is capped at 6%</strong> (regulatory oversight), <strong>United Power at 5%</strong> (light volume and tariff disputes), <strong>NCC Bank at 4%</strong> (bad loans at 8.31%), <strong>Olympic at 7%</strong> (light volume), and <strong>BSRM Steels at 10%</strong> (working-capital debt). If the DSEX closes below 5,460 for three straight days, pause new breakout buys.</p>
+        <p>Every caveat is priced directly into position size: <strong>Beximco Pharma is capped at 6%</strong> (regulatory oversight), <strong>United Power at 5%</strong> (light volume and tariff disputes), <strong>Olympic at 6%</strong> (light volume), <strong>Reliance Insurance at 5%</strong> (defensive diversifier), and <strong>BSRM Steels at 10%</strong> (working-capital debt). Pause new breakout buys if DSEX closes below 5,460 for three straight days.</p>
       </div>
     </div>
 
@@ -638,7 +630,7 @@ HTML = f"""<!DOCTYPE html>
         <button class="preset-btn" data-val="5000000">50 Lakh</button>
       </div>
       <div class="filter-row">
-        <button class="f-pill active" data-ufilter="all">All 13 Positions</button>
+        <button class="f-pill active" data-ufilter="all">All 12 Positions</button>
         <button class="f-pill" data-ufilter="immediate">Buy Now / Tomorrow</button>
         <button class="f-pill" data-ufilter="queued">Wait Until Late Nov</button>
         <button class="f-pill" data-ufilter="wait">Wait for Dip</button>
@@ -649,8 +641,8 @@ HTML = f"""<!DOCTYPE html>
 
     <div class="card">
       <h3>
-        <span>Your 13-Stock Portfolio Plan <span style="font-weight:500;font-size:12px;color:var(--muted);">— Click any row to read the plain-English rationale &amp; risks</span></span>
-        <button class="expand-all-btn" onclick="toggleAllMemos('execTableBody', this)">Expand All 13 Notes</button>
+        <span>Your 12-Stock Platinum Portfolio Plan <span style="font-weight:500;font-size:12px;color:var(--muted);">— 100% AAA Banks (34%) · Click any row for plain-English rationale &amp; risks</span></span>
+        <button class="expand-all-btn" onclick="toggleAllMemos('execTableBody', this)">Expand All 12 Notes</button>
       </h3>
       <div class="tbl-wrap">
         <table>
@@ -1084,42 +1076,39 @@ HTML = f"""<!DOCTYPE html>
   <section id="tab-s6" class="tab-panel">
     <div class="panel-header">
       <div>
-        <h2>6 · Long-Term Multi-Bagger Candidates (Debt-Free &amp; Net-Cash Businesses)</h2>
-        <p>True 18–24 month multi-baggers need clean balance sheets so rising profits belong to shareholders, not lenders. Every non-bank company below holds more cash than debt and generates positive free cash flow—with all governance, dilution, and liquidity trade-offs stated plainly.</p>
+        <h2>6 · True Multi-Baggers (Strict 2× Earnings &amp; Valuation Math — Only 3 Qualify)</h2>
+        <p><strong>Platinum Hedge-Fund Standard:</strong> We stopped padding this list to fill a quota. Out of all 382 stocks on the Dhaka Stock Exchange, <strong>only three</strong> liquid, financially sound businesses currently have a mathematically defensible path to double (<strong>2× / +100%</strong>) over 24–30 months based on realistic earnings growth and a return to their own historical 8-year earnings multiples—without betting on speculative mania or debt-heavy gambles.</p>
       </div>
-      <div class="proof-pill">Strict Rule: Debt Under 25% of Equity · Net Cash · Positive FCF</div>
+      <div class="proof-pill">Strict 2× Rule: 24M EPS × Realistic P/E ≥ 2.0× Today's Price</div>
     </div>
 
     <div class="framework-grid">
       <div class="fw-box edge">
-        <div class="fw-title">1 · Cleanest Small-Cap Compounders (Zero Flags)</div>
-        <p><strong>Reliance Insurance</strong> (zero debt, +10% insider/institutional buying) and <strong>Islami Insurance</strong> (virtually zero debt, compact Tk 41 crore float, +12.5% insider/institutional buying, 17% return on capital) are the only non-bank multi-baggers that passed every financial, liquidity, and ownership test without a single caveat.</p>
+        <div class="fw-title">1 · Why Only 3 Stocks Pass a True 2× Underwriting Test</div>
+        <p>For a sound stock to double without speculative euphoria, you need <strong>both</strong> genuine multi-year profit growth (12%–30% per year) <strong>and</strong> a steep valuation discount (trading at roughly half its normal 8-year earnings multiple). Only <strong>BRAC Bank</strong>, <strong>Square Pharma</strong>, and governance-capped <strong>Beximco Pharma</strong> clear both hurdles cleanly today.</p>
       </div>
       <div class="fw-box">
-        <div class="fw-title">2 · Cash-Rich Market Leaders With Honest Caps</div>
-        <p><strong>Olympic Industries</strong> holds Tk 788 crore in net cash (28% of its market value), capped at 7% for light daily volume. <strong>Beximco Pharma</strong> holds Tk 608 crore in net cash at half its normal valuation, capped strictly at 6% due to ongoing central-bank oversight. <strong>Submarine Cables</strong> sits on our patient watchlist due to very thin volume and government share dilution.</p>
+        <div class="fw-title">2 · Reclassified Good Businesses (Not 2× Multi-Baggers)</div>
+        <p><strong>Reliance Insurance</strong> (+35–55% upside; already ran +158% in 2025–26) and <strong>Olympic Industries</strong> (+45–60% upside; 8.7% profit growth) remain solid defensive compounders in our portfolio—we simply stopped calling them multi-baggers. <strong>Islami Insurance</strong> (flat -0.3%/yr earnings, already doubled to fair value) was removed from our core portfolio altogether.</p>
       </div>
       <div class="fw-box guard">
-        <div class="fw-title">3 · AAA Banking Re-Rating Candidates</div>
-        <p><strong>BRAC Bank</strong> (55% below its 8-year earnings multiple, under 3.6% bad loans) is our cleanest banking compounder, alongside pullback entries on <strong>Pubali Bank</strong> and a strictly capped 4% satellite in <strong>NCC Bank</strong>.</p>
+        <div class="fw-title">3 · Conditional 2× Watchlist (Unverified or Stretched)</div>
+        <p><strong>Berger Paints</strong> (13.0x vs 26.7x 8-year median, H1 profit +69%) has 2× math on paper, but requires a full annual-report debt/capex check before allocating. <strong>United Power</strong> (7.2x vs 14.7x median) is capped at 5% due to BPDB/gas-tariff disputes and thin volume. <strong>Marico</strong> saw H1 profit slip -7% on copra costs—wait for margin recovery.</p>
       </div>
     </div>
 
     <div class="reject-box">
-      <h4>5 Multi-Bagger Ideas We Rejected for Debt, Negative Cash Flow, or Insider Selling</h4>
+      <h4>Why We Stripped the "Multi-Bagger" Label From 10 Stocks (Solvency Fails + Non-2× Math)</h4>
       <ul>
-        <li><strong>Renata:</strong> Carries Tk 1,492 crore in debt plus Tk 540 crore in preference shares and bonds used to refinance expensive loans, earning just 8.0% on invested capital (less than safe 1-year Treasury bills).</li>
-        <li><strong>Ibn Sina:</strong> High debt (89% of equity), tight short-term liquidity (0.68x), and deeply negative free cash flow (-Tk 184 crore).</li>
-        <li><strong>Apex Footwear:</strong> Overwhelming debt (Tk 2,668 crore—nearly 4x equity and 8x its entire stock-market value) and -36% negative free cash flow.</li>
-        <li><strong>Doreen Power:</strong> Summer first-quarter earnings distort full-year profits by 73%, paired with heavy debt (1.19x equity) and weak 6.7% return on capital.</li>
-        <li><strong>Shahjibazar Power (SPCL):</strong> Low debt and strong cash flow, but company directors sold 5.8% of the business into retail investors over the past three years while shares ran up sharply.</li>
+        <li><strong>Failed the 2× Math / Already Doubled:</strong> <strong>Reliance Insurance</strong> (already jumped +158% from Tk 47.80 to Tk 128.20 last year; only +48% base upside from Tk 87.90), <strong>Islami Insurance</strong> (flat -0.3%/yr 3-year EPS growth and already doubled +102% to fair 14.0x P/E), <strong>Bangladesh Submarine Cables</strong> (-10%/yr 3-year EPS decline, only +42% base upside, very thin 0.37 Cr volume &amp; government share dilution), <strong>Olympic Industries</strong> (+47% base upside — defensive compounder, not 2×), and <strong>NCC Bank</strong> (+66% base upside + 8.31% bad loans).</li>
+        <li><strong>Failed Balance-Sheet Solvency or Insider Checks:</strong> <strong>Renata</strong> (Tk 1,492 Cr debt + Tk 540 Cr preference shares &amp; bonds, 8.0% ROIC), <strong>Ibn Sina</strong> (89% debt-to-equity, -Tk 184 Cr free cash flow), <strong>Apex Footwear</strong> (3.79x debt-to-equity, -36% FCF), <strong>Doreen Power</strong> (73% Q1 seasonal distortion + 1.19x debt), and <strong>SPCL</strong> (-5.8% director selling into retail).</li>
       </ul>
     </div>
 
     <div class="card">
       <h3>
-        <span>Audited 18–24 Month Multi-Bagger Candidates <span style="font-weight:500;font-size:12px;color:var(--muted);">— Every real-world risk is stated upfront · Click any row for full note</span></span>
-        <button class="expand-all-btn" onclick="toggleAllMemos('s6TableBody', this)">Expand All Notes</button>
+        <span>The Only 3 Mathematically Verified 2× Multi-Baggers on DSE Today <span style="font-weight:500;font-size:12px;color:var(--muted);">— Every row proves its exact 24–30M EPS × P/E = 2× bridge</span></span>
+        <button class="expand-all-btn" onclick="toggleAllMemos('s6TableBody', this)">Expand All 3 Notes</button>
       </h3>
       <div class="tbl-wrap">
         <table>
@@ -1132,10 +1121,10 @@ HTML = f"""<!DOCTYPE html>
               <th class="num">Fwd P/E (vs 8Y)</th>
               <th class="num">Debt/Eq</th>
               <th>Cash or Bad-Loan Safety</th>
-              <th class="num">FCF Yield</th>
-              <th>Key Edge &amp; Caution</th>
-              <th>Accumulation Zone</th>
-              <th class="num">18–24M Target</th>
+              <th class="num">3Y EPS Growth</th>
+              <th>Exact 24–30M 2× Valuation Bridge</th>
+              <th>Buy Zone</th>
+              <th class="num">2× Target</th>
               <th>Note &amp; Chart</th>
             </tr>
           </thead>
@@ -1145,13 +1134,13 @@ HTML = f"""<!DOCTYPE html>
     </div>
 
     <div class="grid-2">
-      <div class="chart-frame" onclick="openLightbox('assets/ecosoft_TA_DRAWN_OLYMPIC.png', 'EcoSoftBD Weekly Chart — Olympic Industries Multi-Year Base (Tk 788 Cr Net Cash)')">
-        <img src="assets/ecosoft_TA_DRAWN_OLYMPIC.png" alt="Olympic Weekly Chart" />
-        <div class="chart-cap"><span><strong>Olympic Industries (Weekly):</strong> Tk 788 Cr net cash, steady floor near Tk 128–158 (use limit orders)</span><span class="zoom-hint">Zoom ↗</span></div>
+      <div class="chart-frame" onclick="openLightbox('assets/ecosoft_TA_DRAWN_SQURPHARMA.png', 'EcoSoftBD Chart — Square Pharma (+6% Off 2-Year Low, 6.4x vs 10.6x 8Y Median P/E)')">
+        <img src="assets/ecosoft_TA_DRAWN_SQURPHARMA.png" alt="Square Pharma 2x Chart" />
+        <div class="chart-cap"><span><strong>Square Pharma (Clean 2× Math):</strong> Only +6% off 2Y low · 13.4%/yr EPS growth + return to 10.6x P/E = Tk 430+</span><span class="zoom-hint">Zoom ↗</span></div>
       </div>
-      <div class="chart-frame" onclick="openLightbox('assets/ecosoft_TA_DRAWN_BXPHARMA.png', 'EcoSoftBD Weekly Chart — Beximco Pharma Base (Capped at 6% for Governance Risk)')">
+      <div class="chart-frame" onclick="openLightbox('assets/ecosoft_TA_DRAWN_BXPHARMA.png', 'EcoSoftBD Weekly Chart — Beximco Pharma Special-Situation 2x (Capped at 6%)')">
         <img src="assets/ecosoft_TA_DRAWN_BXPHARMA.png" alt="Beximco Pharma Weekly Chart" />
-        <div class="chart-cap"><span><strong>Beximco Pharma (Weekly · Cap ≤6%):</strong> Tk 608 Cr net cash at 4.5x cash profit, pressing Tk 152 ceiling</span><span class="zoom-hint">Zoom ↗</span></div>
+        <div class="chart-cap"><span><strong>Beximco Pharma (Special-Sit 2× · Cap ≤6%):</strong> +21.7%/yr EPS growth + re-rating from 6.7x to 11.0x = Tk 300</span><span class="zoom-hint">Zoom ↗</span></div>
       </div>
     </div>
   </section>
@@ -1212,7 +1201,7 @@ HTML = f"""<!DOCTYPE html>
             <tr><td><strong>Buying Day 5 After Record Date</strong></td><td>Post-Floor (All)</td><td class="num mono">98 dividends</td><td class="num mono" style="color:var(--emerald);font-weight:700;">+3.0% in 25d</td><td class="num mono">+1.0% (not sig.)</td><td class="num mono">Raw gain solid (p=0.007)</td><td><span class="badge b-amber">TIMING AID</span> Avoids -2.2% selling wave on Days 1–4.</td></tr>
             <tr><td><strong>Day 5 Buy in Rising Market</strong></td><td>Bug-Fixed Test</td><td class="num mono">25 dividends</td><td class="num mono">+3.1% in 25d</td><td class="num mono">-0.2% vs DSEX</td><td class="num mono">Market beta (p=0.90)</td><td><span class="badge b-amber">NOT STANDALONE</span> Great timing for stocks you already want.</td></tr>
             <tr><td><strong>Our Dividend Forecast Model</strong></td><td>2022–2025</td><td class="num mono">540 forecasts</td><td class="num mono">Avg err Tk 1.11</td><td class="num mono">39% more accurate</td><td class="num mono">R² = 68%</td><td><span class="badge b-green">VERIFIED</span> Much more accurate than simple rules of thumb.</td></tr>
-            <tr><td><strong>This 13-Stock Portfolio</strong></td><td>Post-Floor (2024–26)</td><td class="num mono">13 stocks</td><td class="num mono" style="color:var(--emerald);font-weight:700;">+37.3% price</td><td class="num mono">+48.1% ahead</td><td class="num mono">Max drop -18.2%</td><td><span class="badge b-green">STRESS-PASSED</span> 34% banks, 7 sectors, zero debt traps.</td></tr>
+            <tr><td><strong>This 12-Stock Platinum Portfolio</strong></td><td>Post-Floor (2024–26)</td><td class="num mono">12 stocks</td><td class="num mono" style="color:var(--emerald);font-weight:700;">+32.8% price</td><td class="num mono">+43.6% ahead</td><td class="num mono">Max drop -16.3%</td><td><span class="badge b-green">STRESS-PASSED</span> 100% AAA banks (34%), 5.9% yield, zero fake 2×.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1542,7 +1531,7 @@ document.getElementById('s6TableBody').innerHTML = DATA.s6.map(r => {{
   </tr>` + memoRowHtml(r.ticker, 12, 's6');
 }}).join('');
 
-['s1-memo-EBL','s2-memo-BRACBANK','s3-memo-CITYBANK','s4-memo-BSRMSTEEL','s5-memo-SQURPHARMA','s6-memo-RELIANCINS'].forEach(id => {{
+['s1-memo-EBL','s2-memo-BRACBANK','s3-memo-CITYBANK','s4-memo-BSRMSTEEL','s5-memo-SQURPHARMA','s6-memo-BRACBANK'].forEach(id => {{
   const el = document.getElementById(id);
   if (el) {{ el.classList.add('open'); el.previousElementSibling.classList.add('expanded'); }}
 }});
