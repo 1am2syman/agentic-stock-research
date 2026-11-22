@@ -1,0 +1,21 @@
+{
+  "name": "agentic-stock-research",
+  "version": "1.0.0",
+  "description": "End-to-end Dhaka Stock Exchange (DSE) quantitative research skill, adversarial solvency/NPL/statistical audit engine, EcoSoftBD headed-browser technical markup driver, and plain-English interactive investor HTML dossier generator.",
+  "private": true,
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "pi-skill",
+    "antigravity-skill",
+    "dse",
+    "dhaka-stock-exchange",
+    "quantitative-finance",
+    "equity-research"
+  ],
+  "pi": {
+    "skills": [
+      "skills"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "sym": "SQURPHARMA",
+    "res": "D",
+    "lookback_d": 260,
+    "shapes": [
+      {
+        "kind": "rect",
+        "start_days_ago": 6,
+        "end_days_ahead": 14,
+        "hi": 210.5,
+        "lo": 205.5,
+        "color": "#22c55e",
+        "bg": "rgba(34,197,94,0.20)"
+      },
+      {
+        "kind": "hline",
+        "days_ago": 150,
+        "price": 206.7,
+        "text": "Ex-Dividend Parity: 206.70",
+        "color": "#f59e0b",
+        "linestyle": 0
+      },
+      {
+        "kind": "hline",
+        "days_ago": 150,
+        "price": 228.0,
+        "text": "Swing Target: 228.00",
+        "color": "#38bdf8",
+        "linestyle": 2
+      },
+      {
+        "kind": "hline",
+        "days_ago": 150,
+        "price": 199.5,
+        "text": "Stop-Loss: 199.50",
+        "color": "#ef4444",
+        "linestyle": 2
+      }
+    ]
+  },
+  {
+    "sym": "OLYMPIC",
+    "res": "W",
+    "lookback_d": 1100,
+    "shapes": [
+      {
+        "kind": "rect",
+        "start_days_ago": 480,
+        "end_days_ahead": 30,
+        "hi": 158.0,
+        "lo": 128.0,
+        "color": "#22c55e",
+        "bg": "rgba(34,197,94,0.14)"
+      },
+      {
+        "kind": "hline",
+        "days_ago": 700,
+        "price": 158.0,
+        "text": "Weekly Breakout Trigger: 158.00",
+        "color": "#22c55e",
+        "linestyle": 0
+      },
+      {
+        "kind": "hline",
+        "days_ago": 700,
+        "price": 215.0,
+        "text": "18-24M Target: 215.00",
+        "color": "#38bdf8",
+        "linestyle": 2
+      },
+      {
+        "kind": "hline",
+        "days_ago": 700,
+        "price": 124.0,
+        "text": "Stop-Loss: 124.00",
+        "color": "#ef4444",
+        "linestyle": 2
+      }
+    ]
+  }
+]
