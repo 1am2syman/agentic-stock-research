@@ -1,75 +1,78 @@
-# Agentic Stock Research (`dse-deep-research`)
+# Agentic Stock Research
 
-An end-to-end **agent skill + quantitative pipeline** for institutional-grade **Dhaka Stock Exchange (DSE)** equity research, live headed-browser EcoSoftBD technical chart markups, adversarial solvency/NPL/statistical auditing, and plain-English interactive HTML investor dossier publishing.
+One Python package and two skills cover Dhaka Stock Exchange research and trade management. The package retains the `dse_ai_trading` import name. The market workflow evaluates every screen match with the same decision engine used for individual tickers.
 
-## What It Automates (8 Phases)
+| Start here | Use it for |
+|---|---|
+| [dse-deep-research](skills/dse-deep-research/SKILL.md) | Market data, screening, backtests, investment evidence, model allocations and reports |
+| [dse-trade-analyst](skills/dse-trade-analyst/SKILL.md) | Filings, chart evidence, live timing, position plans, alerts and trade critiques |
 
-1. **Live Headed X11 Browser & Observability:** Launches Chromium (`--ozone-platform=x11`) streamed over Tailscale HTTPS (`agent-browser dashboard`) so you can watch EcoSoftBD work live.
-2. **Full-Universe Data Harvest:** Pulls ~350 DSE snapshots (`dse-data`), 5 years (1,200 daily bars) of OHLCV history, all ~369 Main-Board EcoSoftBD 8-year financials / quarterly EPS / 3-year monthly shareholding / historical record dates, plus a **27-column balance-sheet solvency scan** (`total_debt`, `net_debt`, `debt_to_equity`, `free_cash_flow_ttm`, `ebitda_ttm`, `return_on_invested_capital`, `current_ratio`) across ~382 DSE stocks.
-3. **Walk-Forward Dividend Projection Model:** Seasonality-adjusted EPS (70/30 shrunk quarterly weights), Lintner partial adjustment, Bangladesh Bank banking payout caps, and operating cash-flow (`NOCFPS`) stress haircuts backtested out-of-sample across `FY2022–FY2025`.
-4. **Empirical 6-Sleeve Backtests (Zero Lookahead):** Evaluates Dividend Yield, Quality+Trend, Range Trading, Breakout Retests, Post-Dividend Entry Timing (point-in-time `post.index[4]`), and Multi-Bagger DNA net of `0.50%` round-trip cost with DSE floor-price freeze filtering.
-5. **10-Point Adversarial Red-Team Audit:** Automatically stress-tests every proposal across **all 6 sleeves** for debt/equity, Net Debt/EBITDA, negative FCF, sub-T-bill ROIC, paper land-revaluation reserves, Bangladesh Bank's `10%` NPL dividend-ban cliff, FDR rate-cut/counterparty risk, insider-to-retail dumping, thin liquidity, small-sample backtest bias, and Model Portfolio Banking caps (`≤ 35%`).
-6. **Live EcoSoftBD Drawn TA Markups:** Programmatically draws real boxes, support/resistance levels, trendlines, Weekly bases, and Unadjusted ex-dividend verification directly on EcoSoftBD's `tvWidget.activeChart()`.
-7. **Plain-English Interactive HTML Investor Dossier:** Compact `43px` utility strip (zero header fluff), 9 thematic tabs, live BDT Order Sizer (`5L / 10L / 25L / 50L`), clickable 4-section plain-English memos, Red Rejection Boxes, and a filterable Risk & Debt Audit ledger.
-8. **Tailnet-Only Publishing & Automated DOM/Visual QA:** Serves locally and exposes tailnet-only via `tailscale serve`, then verifies zero broken images and zero horizontal table/tab clipping via browser DOM audit + screenshot inspection.
+## Install
 
----
+Use Python 3.11+ on Linux or macOS with uv. The installer creates a local virtual environment and links both skills into Pi and Antigravity. It moves conflicting installations into private backup directories under your home directory. Pi can also discover both skills from package.json. Skill discovery alone does not install Python dependencies.
 
-## Quick Install
+~~~bash
+DSE_DEV=1 ./install.sh
+.venv/bin/python -m pytest -q
+.venv/bin/dse-research --help
+.venv/bin/dse-trade patterns CDLHAMMER
+~~~
 
-### Option A — One-Command Local Install (Pi + Antigravity)
-```bash
-git clone https://github.com/1am2syman/agentic-stock-research.git
-cd agentic-stock-research
-./install.sh
-```
+Omit DSE_DEV for normal use. For a Python-only installation use `uv pip install -e '.[research,charts]'` in a virtual environment. Live history uses [dse-data](https://github.com/1am2syman/dse-data) or DSE_DATA_CLI. Live chart capture also needs a Playwright browser. Offline replay needs no account or browser.
 
-### Option B — Install via Pi Package Manager
-```bash
-pi install git:github.com/1am2syman/agentic-stock-research
-```
+## Replay a dated market snapshot
 
-### Option C — Install via `skills` CLI
-```bash
-npx skills add 1am2syman/agentic-stock-research
-```
+Set DATA to the directory containing snapshot_full.json, ecosoft_stocks.json, tv_balance_sheet.csv and the history, ecosoft_company and ecosoft_marks directories. Include same-day index.json, ecosoft_news.json and ecosoft_agm.json when available. Follow the [collection steps](skills/dse-deep-research/SKILL.md) for a new snapshot. Use a fresh output path and the one-year Treasury bill yield applicable to that date. The following numbers illustrate a historical replay.
 
-### Companion Dependency (`dse-data`)
-This skill relies on [`1am2syman/dse-data`](https://github.com/1am2syman/dse-data) for keyless DSE snapshots and 5-year OHLCV downloads:
-```bash
-git clone https://github.com/1am2syman/dse-data.git "$HOME/.pi/agent/skills/dse-data"
-cd "$HOME/.pi/agent/skills/dse-data" && ./setup.sh
-ln -sfn "$HOME/.pi/agent/skills/dse-data" "$HOME/.gemini/config/skills/dse-data"
-```
+~~~bash
+DATA="$HOME/.local/share/agentic-stock-research/archive/data"
+RUN="$HOME/.local/share/agentic-stock-research/runs/november-example"
+.venv/bin/dse-research run --data "$DATA" --output "$RUN" --as-of 2026-11-22 --tbill-pct 8.5
+.venv/bin/dse-research render --workdir "$RUN"
+~~~
 
----
+Each run copies raw market files into a private staging directory. It builds fundamentals and events, computes indicators and screens, models dividends, joins balance sheets, simulates strategies, reviews tickers, and finally renders the report. The output directory appears only after success. Reusing a destination fails. A repeat render reads reports/research.json and optional local images. It does not rerun the analysis.
 
-## Credentials & Security
+| File in the run | Contents |
+|---|---|
+| web/index.html and web/assets/ | Offline interactive dashboard, budget sizing and four figures |
+| reports/investor.md | Matching Markdown report |
+| reports/research.json | Dated candidate records, per-strategy scores, evidence flags, timing, model weights and risk |
+| reports/dossiers/ | Technical dossiers for reviewed stocks. The combined financial decision in research.json governs allocation. |
+| reports/markups.json | Suggested drawings for manual review before using the EcoSoft markup tool |
+| reports/sleeve*.csv, reports/bt*.csv | Discovery and simulation data, including unverified scenarios |
+| reports/master_solvency_table.csv | Financial projections joined to the balance-sheet scan |
 
-No EcoSoftBD credentials are stored in this repository. At runtime, either export them in your shell or let the agent prompt you interactively (or sign in directly via the live browser dashboard):
-```bash
-export ECOSOFT_EMAIL="you@example.com"
-export ECOSOFT_PASSWORD="your-password"
-```
+## How to interpret a run
 
----
+The six original screens cover income, growth, range entries, breakouts, post-dividend timing and potential long-term doublers. The seventh screen looks for laggards in rising sub-sectors using completed weeks. The last two are exploratory and cannot qualify a stock on their own. A range signal needs at least 15 observations to count toward allocation. Screen scores rank matches and do not estimate probabilities.
 
-## Repository Layout
+Supply `--filings /path/to/memory` to use dated, sourced forensic records. Publication must follow the reporting period, be within 180 days of the snapshot, and both publication and ledger update must be known by the research date. Missing evidence stays unverified. The original balance-sheet format has no retrieval timestamp and supports exploratory replay only. A new scan records its timestamp. Models require verified quality, a dated balance sheet and an eligible technical entry. Tranches are capped at 10% per issuer and 35% for banks. Unallocated capital stays in cash. Empty portfolios are valid.
 
-```text
-agentic-stock-research/
-├── install.sh                                   # Symlinks skill into Pi & Antigravity global skill dirs
-├── package.json                                 # Agent/Pi skill package manifest
-├── requirements.txt                             # Python quant stack dependencies
-├── examples/ta_specs.example.json               # Example EcoSoftBD tvWidget drawing spec
-└── skills/dse-deep-research/
-    ├── SKILL.md                                 # 8-phase master runbook with literal commands & gates
-    ├── references/
-    │   ├── ecosoft-api-and-browser.md           # X11 headed browser, EcoSoftBD REST API & tvWidget JS API
-    │   ├── quant-models-and-audit.md            # 27-col solvency scan, dividend math & 10-pt Red-Team spec
-    │   └── investor-report-spec.md              # Plain-English prose rules, HTML layout & DOM/visual QA
-    └── scripts/                                 # 13 parameterized Python pipeline scripts (--workdir)
-```
+The research engine uses the supplied Treasury hurdle. The standalone ticker engine reads its stored hurdle, so record the same dated value with `dse-trade enrich --tbill-hurdle`. Regulatory logic implements the repository's documented assumptions and withholds historical margin conclusions before 20 August 2026. Check applicable official rules and the filing period before acting. Bank dividend numbers in intermediate tables are statistical scenarios. The dashboard withholds yields without verified bank eligibility.
+
+Simulations assume 0.50% round-trip costs. Exit-only comparisons charge one side. Some filing dates are proxies, the universe reflects available companies and events overlap. Payout calibration uses realized EPS. Same-day histories can include a partial session. A historical replay cannot establish a profitable strategy or reproduce the exact intraday order book. Confirm liquidity, settlement, price limits and actionable levels on current data.
+
+## Personal tools
+
+~~~bash
+export DSE_QUANT_DATA_DIR="$RUN/data"
+.venv/bin/dse-trade analyze EIL --read-only --mode dossier
+.venv/bin/dse-trade ost portfolio
+.venv/bin/dse-research portfolio --workdir "$RUN"
+.venv/bin/dse-research watch EIL BRACBANK
+.venv/bin/dse-research outcomes EIL
+~~~
+
+Set DSE_QUANT_DATA_DIR to the selected run’s data directory for local company and peer history. Check its date before interpreting live quotes. Without this setting the ticker engine can discover the legacy dse-quant-research directory.
+
+Live OST access uses OST_ECOSOFT_USER and OST_ECOSOFT_PASS, the legacy ECOSOFT_EMAIL and ECOSOFT_PASSWORD pair, or the existing private ~/.config/dse-ai-trading/.env file with mode 600. Automatic mode can fall back to delayed TradingView data. OST endpoints are read-only. There is no broker order placement.
+
+Private state defaults to ~/.local/share/agentic-stock-research/memory under XDG_DATA_HOME, with DSE_MEMORY_DIR or --memory-dir overriding it. To migrate an existing installation, copy its memory directory privately before switching. Keep the source and verify file hashes. Store historical outputs separately. Do not publish memory, journals, raw inputs, private screenshots or dossier directories. Review web assets before sharing.
+
+Research never syncs holdings. The portfolio command applies current stored weights to the selected market history, with idle cash earning zero. Reconcile weights first. Only explicit `ost portfolio --sync` imports account data. Watch emits one plain-text update per symbol on stdout. It does not install a scheduler or send messages. Outcomes reads saved calls and subsequent finalized bars, measures a hypothetical long from the next traded open at 1, 5, 10 and 20 sessions, and identifies ambiguous same-bar touches. These observations are separate from actual fills.
+
+See the [roadmap](ROADMAP.md) for ongoing pattern research and long-term evaluation.
 
 ## License
 

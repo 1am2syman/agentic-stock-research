@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-stock-research"
+version = "1.1.0"
+description = "DSE market research, portfolio analysis and read-only ticker decision tools"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+research = ["scipy>=1.13", "matplotlib>=3.9", "statsmodels>=0.14", "requests>=2.32", "beautifulsoup4>=4.12", "lxml>=5.2"]
+dev = ["pytest>=8.0", "TA-Lib>=0.6.5,<0.7"]
+charts = ["playwright>=1.48", "TA-Lib>=0.6.5,<0.7"]
+
+[tool.setuptools.package-data]
+dse_ai_trading = ["guide/*.md"]
+
+[project.scripts]
+dse-research = "dse_ai_trading.research.cli:main"
+dse-trade = "dse_ai_trading.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

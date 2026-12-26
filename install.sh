@@ -1,32 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILL_SRC="$REPO_DIR/skills/dse-deep-research"
-
-echo "Installing dse-deep-research skill from: $SKILL_SRC"
-
-# Install into Pi global skills
-mkdir -p "$HOME/.pi/agent/skills"
-ln -sfn "$SKILL_SRC" "$HOME/.pi/agent/skills/dse-deep-research"
-echo "  ✓ Linked $HOME/.pi/agent/skills/dse-deep-research"
-
-# Install into Antigravity global skills
-mkdir -p "$HOME/.gemini/config/skills"
-ln -sfn "$SKILL_SRC" "$HOME/.gemini/config/skills/dse-deep-research"
-echo "  ✓ Linked $HOME/.gemini/config/skills/dse-deep-research"
-
-# Check companion dse-data skill
-if [ ! -f "$HOME/.pi/agent/skills/dse-data/dse.py" ] && [ ! -f "$HOME/.gemini/config/skills/dse-data/dse.py" ]; then
-  echo ""
-  echo "Note: Companion skill 'dse-data' not found."
-  echo "Install it via:"
-  echo "  git clone https://github.com/1am2syman/dse-data.git \"$HOME/.pi/agent/skills/dse-data\""
-  echo "  cd \"$HOME/.pi/agent/skills/dse-data\" && ./setup.sh"
-  echo "  ln -sfn \"$HOME/.pi/agent/skills/dse-data\" \"$HOME/.gemini/config/skills/dse-data\""
-else
-  echo "  ✓ Companion skill 'dse-data' detected."
-fi
-
-echo ""
-echo "Done! Your agent can now invoke the 'dse-deep-research' skill from any workspace."
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$repo"
+if [[ ! -x .venv/bin/python ]]; then uv venv --python '>=3.11' .venv; fi
+uv pip install --python .venv/bin/python -e ".[research,charts${DSE_DEV:+,dev}]"
+for base in "$HOME/.pi/agent/skills" "$HOME/.gemini/config/skills"; do
+  mkdir -p "$base"
+  for name in dse-deep-research dse-trade-analyst; do
+    target="$base/$name"
+    if [[ -e "$target" || -L "$target" ]]; then
+      if [[ "$(readlink -f "$target" || true)" == "$repo/skills/$name" ]]; then continue; fi
+      backup="$(mktemp -d "$HOME/.dse-skill-backup.XXXXXXXX")"
+      mv "$target" "$backup/$name"
+      printf 'Previous skill preserved in %s\n' "$backup"
+    fi
+    ln -s "$repo/skills/$name" "$target"
+  done
+done
+printf 'Installed %s/.venv/bin/dse-{research,trade} and both skills. Live collection also uses dse-data.\n' "$repo"

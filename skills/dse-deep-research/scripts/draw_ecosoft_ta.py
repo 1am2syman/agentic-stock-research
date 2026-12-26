@@ -113,7 +113,11 @@ def main():
     ap.add_argument("--art-dir", default="", help="Optional artifact directory to copy PNGs into")
     args = ap.parse_args()
 
-    specs = json.load(open(args.specs))
+    try:
+        with open(args.specs) as stream:
+            specs = json.load(stream)
+    except (OSError, ValueError) as exc:
+        ap.error(str(exc))
     run_markups(args.workdir, args.session, args.tab, specs, args.unadjusted_sym, args.art_dir)
 
 

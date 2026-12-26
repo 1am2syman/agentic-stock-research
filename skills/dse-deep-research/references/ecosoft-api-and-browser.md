@@ -2,19 +2,9 @@
 
 Exact literal commands, REST endpoints, JSON quirks, and TradingView Charting Library calls verified on `https://ost.ecosoftbd.com/Analysis`.
 
-## 1. Headed Browser Observability on Hyprland / Wayland (Literal Commands)
+## 1. Browser session
 
-Chromium launched with `--ozone-platform=wayland` withholds CDP screencast frames on Hyprland, leaving the observability dashboard stuck on `"Waiting for frames..."`. Always launch with **X11/XWayland**:
-
-```bash
-export TS_HOST="$(tailscale status --json | python3 -c 'import sys,json; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))')"
-agent-browser dashboard start --port 4848 --allowed-origins "https://${TS_HOST}:4848"
-tailscale serve --bg --https=4848 http://127.0.0.1:4848
-
-agent-browser --session dse --headed \
-  --args "--ozone-platform=x11,--window-size=1440,900" \
-  open https://ost.ecosoftbd.com/Analysis
-```
+Use the authenticated Analysis page in a dedicated browser session. On Hyprland, use X11/XWayland for hosted screencasts. Keep access tokens private. Only expose a preview when requested, following host routing instructions.
 
 ### Tab-ID Discipline (Critical Gotcha)
 `agent-browser --session dse tab <id>` requires **stable tab IDs (`t1`, `t2`)**, NOT integers (`0`, `1`). Always inspect tabs with `agent-browser --session dse tab list` and explicitly run `agent-browser --session dse tab t1` before taking EcoSoftBD screenshots or calling `tvWidget`, and `tab t2` before inspecting the published HTML dossier.
@@ -33,15 +23,9 @@ Once authenticated on tab `t1`, fetch JSON directly from the same-origin session
 | Upcoming & Recent AGM / Dividend Declarations | `GET /core/api/v1/Analysis/GetAgmList` *(or EcoSoftBD AGM tab endpoint)* | Parse `NOCFPS of Tk. X` and auditor remarks with regex. |
 | Latest 250 DSE Price-Sensitive Disclosures | `GET /core/api/v1/News/GetLatestNews?take=250` *(or `/core/api/v1/Analysis/GetNews`)* | Keys: `['Id','Symbol','PostDate','Text','ClosingPrice','ChangePercentage','HighlightDate']`. |
 
-### Literal One-Shot Pull for Stock List, AGM & News
-```bash
-agent-browser --session dse tab t1
-agent-browser --session dse eval '(async () => {
-  const r = await fetch("/core/api/v1/Analysis/GetStockList").then(x => x.json());
-  return JSON.stringify(r);
-})()' > "$WORKDIR/data/ecosoft_stocks.json"
-```
-*(Note: `agent-browser eval` wraps returned strings as a JSON string; unwrap once with `json.loads()` if `isinstance(parsed, str)`.)*
+### Capture the three market feeds
+
+In the authenticated Analysis tab, request each of the three market endpoints in the table. Check HTTP success and verify that each JSON response contains a data array. Write the response objects to the input directory. Use ecosoft_stocks.json for GetStockList, ecosoft_agm.json for GetAgmList and ecosoft_news.json for GetLatestNews. Some browser tools return a JSON string. Decode the outer string before writing the object.
 
 ### Key Fields Inside `CompanyData/{TICKER}`
 - Top-level: `TradingCode`, `PaidUpCapitalMN`, `TotalSecurities`, `ReserveAndSurplusMN`, `MarketCategory`, `RightIssue`, `BonusInfo`, `Remark` (check `Remark` for **Revaluation Reserve / Revaluation Surplus** added to Reserve & Surplus!), `YearEnd`, `NAV`, `PE`, `EpsQ1..Q3`.
