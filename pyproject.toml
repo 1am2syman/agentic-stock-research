@@ -22,6 +22,7 @@ charts = ["playwright>=1.48", "TA-Lib>=0.6.5,<0.7"]
 dse_ai_trading = ["guide/*.md"]
 
 [project.scripts]
+dse-technical = "dse_ai_trading.research.edge.technical:main"
 dse-research = "dse_ai_trading.research.cli:main"
 dse-trade = "dse_ai_trading.cli:main"
 

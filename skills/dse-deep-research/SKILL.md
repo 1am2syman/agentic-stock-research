@@ -5,6 +5,8 @@ description: Screen Dhaka Stock Exchange equities for income, growth, range trad
 
 # DSE market research
 
+For technical-only daily watchlists, X2/P3/P5, the frozen paper accounts or prior strategy findings, use [dse-technical-research](../dse-technical-research/SKILL.md). Keep investment filters out of technical-only reports.
+
 For an existing holding, an individual trade or a third-party thesis, use [dse-trade-analyst](../dse-trade-analyst/SKILL.md). For discovery, separate investment quality from entry timing. Keep personal holdings out of research reports.
 
 ## Select the input vintage

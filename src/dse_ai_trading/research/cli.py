@@ -42,8 +42,20 @@ def main(argv: list[str] | None = None) -> int:
         cmd.add_argument("--memory-dir", type=Path, default=_default_memory_root())
     for cmd in (render, portfolio):
         cmd.add_argument("--workdir", type=Path, required=True)
+    edge = sub.add_parser("edge", help="Walk-forward technical discovery or frozen paper replay")
+    edge.add_argument("--history", type=Path, required=True, help="Daily CSV directory including DSEX.csv")
+    edge.add_argument("--sectors", type=Path, required=True, help="JSON mapping from ticker to sector")
+    edge.add_argument("--output", type=Path, required=True, help="New private run directory")
+    edge.add_argument("--as-of", required=True, help="Last completed DSEX session (YYYY-MM-DD)")
+    edge.add_argument("--verify-history", type=Path, help="Independent daily CSV directory")
+    edge.add_argument("--paper", type=Path, help="Prior frozen lock.json, no reselection")
     args = parser.parse_args(argv)
     try:
+        if args.cmd == "edge":
+            from .edge.engine import run
+
+            print(run(args.history, args.sectors, args.output, args.as_of, args.verify_history, args.paper))
+            return 0
         if args.cmd == "run":
             from .pipeline import run as replay
 

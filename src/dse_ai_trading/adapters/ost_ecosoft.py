@@ -30,6 +30,11 @@ from ..storage.memory import VALID_TICKER_RE, normalize_ticker
 
 BST = timezone(timedelta(hours=6))
 OST_BASE_URL = "https://ost.ecosoftbd.com"
+# Special Saturday sessions present in the OST DSEX history and corroborated
+# by holiday trading announcements. Keep rejecting other off-calendar dates.
+DSE_SPECIAL_SESSIONS = frozenset({
+    "2016-07-16", "2016-09-24", "2025-05-17", "2025-05-24", "2026-05-23", "2026-10-17",
+})
 DEFAULT_ENV_FILE = Path.home() / ".config/dse-ai-trading/.env"
 
 # Explicit read-only allowlist (path portion without query string).
@@ -576,7 +581,7 @@ class OSTClient:
             source=src,
         )
 
-    def fetch_market_depth(self, ticker: str) -> OSTDepth:
+    def fetch_market_depth(self, ticker: str, *, require_timestamp: bool = False) -> OSTDepth:
         """Fetch live zero-delay L2 market depth & official DWS volume/turnover/trade count."""
         sym = normalize_ticker(ticker)
         q = urllib.parse.urlencode({"tradingCode": sym})
@@ -584,6 +589,8 @@ class OSTClient:
         if not isinstance(raw, dict) or not isinstance(raw.get("Depth"), dict):
             raise RuntimeError(f"OST MarketDepth returned unexpected payload for {sym}")
         d = raw["Depth"]
+        if require_timestamp and not d.get("DateTime"):
+            raise ValueError("Missing OST market-depth timestamp")
         vol = max(0.0, _f(d.get("Volume")) or 0.0)
         val_mn = max(0.0, _f(d.get("Value")) or 0.0)
         turnover_bdt = round(val_mn * 1e6, 2)
@@ -749,8 +756,10 @@ class OSTClient:
                 continue
 
         if resolution == "D" and out:
-            # DSE trades Sun-Thu. A Fri/Sat-dated daily bar means the BST-in-UTC encoding assumption is off (or junk).
-            weekend = [b for b in out if date.fromisoformat(b.date).weekday() in (4, 5)]
+            weekend = [
+                b for b in out
+                if date.fromisoformat(b.date).weekday() in (4, 5) and b.date not in DSE_SPECIAL_SESSIONS
+            ]
             # A whole-series 1-day shift lands ~20% of bars on Fri/Sat, so the tolerance must sit well below that.
             if weekend and len(weekend) / len(out) > 0.05:
                 return (

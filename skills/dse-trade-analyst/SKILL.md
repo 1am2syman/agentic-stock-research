@@ -5,6 +5,8 @@ description: Produce deterministic, institutional-grade Dhaka Stock Exchange (DS
 
 # DSE Trade Analyst
 
+For technical-only daily watchlists, X2/P3/P5, the frozen paper accounts or prior strategy findings, use [dse-technical-research](../dse-technical-research/SKILL.md). Keep investment filters out of technical-only reports.
+
 Deterministic trading-call workflow for **any** Dhaka Stock Exchange (`DSE`) ticker, backed by the `dse-trade` Python engine and private memory (`$DSE_MEMORY_DIR/tickers/<TICKER>/`). Run the engine first so all indicator math, multi-year supply profiles, regulatory cliffs, peer percentiles, empirical backtests, and net blended P&L numbers come from verified code rather than estimation.
 
 For market discovery, valuation screens or a model portfolio, use [dse-deep-research](../dse-deep-research/SKILL.md). Read reports/research.json for the dated quality verdict and reports/dossiers for the technical review. Refresh live data before a trade call. Research must leave personal plans unchanged.
